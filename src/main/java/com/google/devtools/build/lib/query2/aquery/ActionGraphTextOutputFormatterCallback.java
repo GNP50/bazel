@@ -422,7 +422,7 @@ class ActionGraphTextOutputFormatterCallback extends AqueryThreadsafeCallback {
    * with `\\uXXXX`. Characters outside the BMP are formatted as `\\UXXXXXXXX`.
    */
   public static String internalToEscapedUnicode(String internal) {
-    if (internal.chars().allMatch(c -> c >= 0x20 && c < 0x7F)) {
+    if (isPrintableAscii(internal)) {
       return internal;
     }
 
@@ -441,5 +441,16 @@ class ActionGraphTextOutputFormatterCallback extends AqueryThreadsafeCallback {
               }
             });
     return sb.toString();
+  }
+
+  // Called for every path and argument in the output, so this avoids the overhead of a stream.
+  private static boolean isPrintableAscii(String s) {
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      if (c < 0x20 || c >= 0x7F) {
+        return false;
+      }
+    }
+    return true;
   }
 }
