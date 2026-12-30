@@ -383,6 +383,18 @@ public interface ActionCache {
         this.useArchivedTreeArtifacts = useArchivedTreeArtifacts;
       }
 
+      /**
+       * Sizes the builder for the given number of input files, to avoid rehashing while they are
+       * added. Has no effect once an input file has been added.
+       */
+      @CanIgnoreReturnValue
+      public Builder expectInputFiles(int count) {
+        if (inputMetadataMap == null) {
+          inputMetadataMap = HashMap.newHashMap(count);
+        }
+        return this;
+      }
+
       /** Adds metadata of an input file without recording its exec path as discovered. */
       @CanIgnoreReturnValue
       public Builder addInputFile(Artifact artifact, FileArtifactValue metadata) {

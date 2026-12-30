@@ -260,7 +260,9 @@ public class ActionCacheChecker {
         }
       }
     }
-    for (Artifact artifact : actionInputs.toList()) {
+    ImmutableList<Artifact> inputs = actionInputs.toList();
+    builder.expectInputFiles(inputs.size());
+    for (Artifact artifact : inputs) {
       FileArtifactValue inputMetadata = getInputMetadataMaybe(inputMetadataProvider, artifact);
       builder.addInputFile(artifact, inputMetadata);
     }
@@ -781,7 +783,9 @@ public class ActionCacheChecker {
               && !schedulingDependencies.isEmpty()
               && !schedulingDependencies.isSingleton();
 
-      for (Artifact input : action.getInputs().toList()) {
+      ImmutableList<Artifact> inputs = action.getInputs().toList();
+      builder.expectInputFiles(inputs.size());
+      for (Artifact input : inputs) {
         FileArtifactValue metadata = getInputMetadataMaybe(inputMetadataProvider, input);
         if (action.discoversInputs() && !excludePathsFromActionCache.contains(input)) {
           boolean isSchedulingDep =
